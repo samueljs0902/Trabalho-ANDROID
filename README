@@ -1,0 +1,58 @@
+# Meu Controle Financeiro
+
+Aplicativo Android acadêmico para registrar receitas e despesas e acompanhar o saldo.
+
+## Funcionalidades
+- Painel inicial com saldo, total de receitas e total de despesas.
+- Tela com a lista completa de movimentações usando `LazyColumn`.
+- Cadastro de receitas e despesas, com categoria e observação opcionais.
+- Validação de descrição e valor.
+- Feedback de carregamento, salvamento, erro, sucesso e lista vazia.
+
+## Tecnologias e critérios atendidos
+- Kotlin e Jetpack Compose em todas as telas (não há layouts XML).
+- Três telas conectadas: painel, lançamentos e novo lançamento.
+- `LazyColumn` para exibição das movimentações.
+- `FinanceViewModel` + `StateFlow` para estado da interface.
+- Coroutines com `viewModelScope` para operações assíncronas.
+- Navigation 3 em uma única `MainActivity`.
+- Tipos opcionais (`String?` e `Int?`) no modelo `FinanceTransaction`.
+- Kotlinx Serialization com `@Serializable` no modelo e nas rotas.
+
+## Pré-requisitos
+- Android Studio atualizado.
+- JDK 17.
+- Android SDK 36 instalado.
+- Acesso à internet na primeira sincronização para baixar dependências Gradle.
+
+## Como executar
+1. Extraia o ZIP.
+2. Abra a pasta `ControleFinanceiro` no Android Studio.
+3. Aguarde o Gradle Sync terminar.
+4. Se necessário, instale a plataforma Android SDK 36 pelo SDK Manager.
+5. Selecione um emulador ou dispositivo Android e pressione **Run**.
+
+## Observação sobre armazenamento
+Este é um projeto acadêmico funcional de demonstração. Os lançamentos são mantidos em memória pelo repositório e voltam aos dados de exemplo quando o processo do aplicativo é encerrado. Para uso real, o próximo passo seria adicionar persistência local com Room. Nenhuma senha, chave de API ou credencial é solicitada ou armazenada.
+
+## Estrutura principal
+```text
+app/src/main/java/br/com/exemplo/controlefinanceiro/
+├── MainActivity.kt
+├── FinanceViewModel.kt
+├── data/
+│   ├── FinanceRepository.kt
+│   └── FinanceTransaction.kt
+├── navigation/
+│   └── Routes.kt
+├── screens/
+│   ├── AddTransactionScreen.kt
+│   ├── Common.kt
+│   ├── DashboardScreen.kt
+│   └── TransactionsScreen.kt
+└── ui/
+    └── FinanceTheme.kt
+```
+
+## Configuração do Gradle
+O projeto usa Android Gradle Plugin 8.13.2, compatível com Gradle 8.13. Como o ambiente de criação deste ZIP não tinha acesso à distribuição binária do Gradle, o arquivo `gradle-wrapper.jar` não foi incluído. Caso o Android Studio peça uma distribuição Gradle, configure a versão **8.13** nas configurações do Gradle e execute a sincronização.
